@@ -27,15 +27,15 @@ jobs:
       - name: Install ffmpeg, espeak and Python
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng python3-pip
-
-      - name: Put user-installed tools on PATH
-        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng python3-pip python3-venv
 
       - name: Install voice engines
         run: |
-          python3 -m pip install --user --upgrade edge-tts || true
-          python3 -m pip install --user piper-tts || true
+          python3 -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install edge-tts || true
+          .venv/bin/pip install piper-tts || true
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Fetch a Piper voice as fallback
         run: |

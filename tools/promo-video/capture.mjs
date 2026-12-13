@@ -78,7 +78,10 @@ page.on("console", (message) => {
 
 await page.goto(`http://127.0.0.1:${port}/promo/index.html`, { waitUntil: "load" });
 await page.evaluate((config) => window.setupFilm(config), film);
-await page.evaluate(() => document.fonts.ready);
+await page.evaluate(async () => {
+  await document.fonts.ready;
+  return true;
+});
 await page.waitForTimeout(150);
 
 // A poster frame for thumbnails and the video's cover image.
