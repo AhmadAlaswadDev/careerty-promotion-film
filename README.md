@@ -1,76 +1,79 @@
-# Careerty — promotion site & film
+# Careerty — studio, promotion page & film
 
-A professional promotion for [careerty.net](https://www.careerty.net): an AI CV
-builder, portfolio hosting and digital mentorship platform.
+A workspace for building Careerty media promotions, plus the finished promotion
+page and a rendered promo film.
 
-There are two pieces here:
+It is a **Vite + React** app. Everything is one project:
 
-1. **The promotion page** at the root — a marketing landing page built from plain
-   HTML, CSS and a little JavaScript, with scroll reveals, hover transitions and a
-   light/dark switch.
-2. **The promotion film** in [`promo/`](promo) — a seven-scene, 16:9 motion piece
-   that is rendered to MP4 with a generated voiceover by
-   [GitHub Actions](.github/workflows/promo-video.yml).
+| Surface | Where | What it is |
+| --- | --- | --- |
+| Studio | `/studio/` | montage board for media promotions: slots, motion connectors, style presets, live sequence preview |
+| Promotion page | `/` | the finished marketing page, with transitions and a light/dark switch |
+| Promo film | `/promo/` | seven-scene, 16:9 film; renders to MP4 with voiceover in Actions |
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+- Studio: http://localhost:5173/studio/
+- Promotion page: http://localhost:5173/
+- Promo film: http://localhost:5173/promo/
+
+`npm run build` writes the production build to `dist/`; `npm run preview` serves
+it. In the FreeMilk app, **Run** publishes the preview link instead, which is the
+same build.
+
+## The studio
+
+A promotion is a **project** made of **slots** connected by **motions**.
+
+- **Slots** — cover, statement, feature, quote, stat, media, call to action. Each
+  has an eyebrow, a title, a body, a duration and a motion. Upload an image (or
+  paste an image/MP4 URL) into a media slot.
+- **Connectors** — the line between two slots. Tap it to cycle the motion the next
+  slot arrives with: fade, slide-up, slide-left, zoom, blur, wipe.
+- **Style presets** — Careerty Light, Careerty Dark, Shamel B2B Dark, Mentor Warm,
+  Letter Ink. A preset is a set of tokens (`--p-bg`, `--p-ink`, `--p-accent`,
+  `--p-font`), so another style is one block in `studio/src/studio.css`.
+- **Play preview** — plays the active project at 16:9 with the chosen motions, a
+  progress bar and a fill-screen mode for screen recording. Space pauses, arrows
+  step, Esc closes.
+- **Projects** — four demo promotions ship seeded: general, mentorship, cover
+  letter, and a Shamel B2B style study. Duplicate one or start a new one.
+- **Saving** — autosaved in this browser. **Export JSON** writes the active
+  project to a file; a project is plain JSON, so it can be rendered anywhere later.
+
+### Where things live
+
+```
+studio/src/App.jsx                 project state, add/duplicate/reorder, export
+studio/src/seed.js                 presets, slot kinds, motions, demo projects
+studio/src/components/Board.jsx     montage strip, add slot, drag to reorder
+studio/src/components/Preview.jsx   16:9 player with motion transitions
+studio/src/components/Inspector.jsx slot copy, media upload, duration, motion
+studio/src/studio.css              editor chrome, preset tokens, slot layouts
+```
 
 ## The promotion page
 
-| File | Contents |
-| --- | --- |
-| `index.html` | hero, product mock, stats, four features, how it works, templates, reviews, pricing, insights, signup |
-| `styles.css` | design tokens, layout, all transitions |
-| `script.js` | theme switch, scroll progress, reveals, counters, menu, signup |
-| `assets/fonts/` | self-hosted Inter variable font, shared by the page and the film |
-
-Open `index.html` to view it. Sections are anchors: `#features`, `#how`,
-`#templates`, `#reviews`, `#pricing`, `#start`.
+Plain HTML/CSS with a self-hosted Inter font: hero with a CSS-drawn CV mock,
+animated stats, four features, how it works, a template marquee, reviews, pricing,
+articles and a signup. Scroll reveals, hover transitions and a light/dark switch
+live in `script.js`.
 
 ## The promotion film
 
-The film is not a video file in this repository — it is a web page whose every
-frame is computed from a timeline, so it can be rendered offline with no dropped
-frames and no dependence on machine speed.
+`promo/` is a web page whose every frame is computed from a timeline, so it can be
+rendered offline without dropped frames. GitHub Actions
+(`.github/workflows/promo-video.yml`) generates the voiceover, measures it, builds
+the timeline, screenshots every frame at 1920 × 1080 and encodes
+`careerty-promotion.mp4` with ffmpeg. The MP4, a poster still and an SRT are
+attached to the run as the `careerty-promotion` artifact.
 
-```
-promo/index.html      seven scenes
-promo/promo.css       film styling (dark, cinematic, 1920 × 1080)
-promo/promo.js        the timeline engine — window.setFilmTime(seconds)
-```
-
-Open `promo/index.html` directly in a browser and it plays as a looping preview.
-
-### Rendering the MP4
-
-The workflow runs on every push touching `promo/**` or `tools/promo-video/**`, and
-can be started by hand from the Actions tab.
-
-1. `build-audio.mjs` synthesises each narration line, measures it, writes
-   `out/timeline.json`, generates a soft music bed and mixes the soundtrack.
-2. `capture.mjs` serves the repo on localhost, opens the film, and takes one
-   screenshot per frame (30 fps, 1920 × 1080) through `window.setFilmTime()`.
-3. ffmpeg encodes the frames and the audio into H.264 + AAC.
-
-The finished files are attached to the run as the `careerty-promotion` artifact:
-
-- `careerty-promotion.mp4` — 1920 × 1080, 30 fps, about 42 seconds
-- `careerty-promotion-poster.jpg` — still from the CV builder scene
-- `careerty-promotion.srt` — narration captions
-
-Download them from **Actions → Render promotion film → latest run → Artifacts**.
-
-### Voiceover
-
-Narration is generated inside the runner: edge-tts first, Piper as an offline
-fallback, espeak-ng as a last resort. If no engine is available the film still
-renders, silent. The script, voice and pacing live in
-[`tools/promo-video/narration.json`](tools/promo-video/narration.json); scene
-length is derived from each spoken line, so changing the wording re-times the film.
-
-## Design notes
-
-The palette is deliberately restrained: near-black ink, indigo-to-violet for action,
-and pastel accents only on the four feature icons. Inter is used throughout, at
-tight tracking and heavy weights for headlines. Every piece of motion is a
-transition — nothing loops on its own clock except the template marquee.
+See [`tools/promo-video/README.md`](tools/promo-video/README.md) for the details.
 
 ---
 
