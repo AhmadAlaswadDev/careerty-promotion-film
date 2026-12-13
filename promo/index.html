@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Careerty — promotion film</title>
+  <link rel="stylesheet" href="promo.css">
+</head>
+<body>
+  <div class="stage">
+    <div class="backdrop" aria-hidden="true">
+      <span class="orb orb--1"></span>
+      <span class="orb orb--2"></span>
+      <span class="orb orb--3"></span>
+      <span class="grid-bg"></span>
+      <span class="vignette"></span>
+      <span class="grain"></span>
+    </div>
+
+    <!-- 1 · INTRO -->
+    <section class="scene" data-scene="intro">
+      <div class="filmwrap s1">
+        <div class="bm" data-anim="scale" data-in="0.35" data-dur="0.9">
+          <span class="bm__tile">c</span>
+          <span class="bm__word">careerty</span>
+        </div>
+        <h1 class="s1__title">
+          <span class="line"><span class="clip" data-anim="clip" data-in="1.1" data-dur="0.9">Your career,</span></span>
+          <span class="line"><span class="clip grad" data-anim="clip" data-in="1.45" data-dur="1">professionally done.</span></span>
+        </h1>
+        <p class="s1__sub" data-anim="up" data-in="2.4">AI CV builder · Portfolio hosting · Digital mentorship</p>
+      </div>
+    </section>
+
+    <!-- 2 · PROBLEM -->
+    <section class="scene scene--problem" data-scene="problem">
+      <div class="filmwrap m2">
+        <div class="m2__copy">
+          <p class="label" data-anim="up" data-in="0.25">The problem</p>
+          <h2 class="m2__title">
+            <span class="line"><span class="clip" data-anim="clip" data-in="0.5">Filtered out</span></span>
+            <span class="line"><span class="clip" data-anim="clip" data-in="0.72">before anyone</span></span>
+            <span class="line"><span class="clip grad" data-anim="clip" data-in="0.94">reads you.</span></span>
+          </h2>
+          <p class="m2__sub" data-anim="up" data-in="1.85">
+            Keyword screens reject more applications than hiring managers ever see.
+          </p>
+        </div>
+        <div class="m2__doc" data-anim="right" data-in="1.05" data-dur="1">
+          <div class="ghost">
+            <div class="ghost__hd"></div>
+            <div class="ghost__ln" style="--w:92%"></div>
+            <div class="ghost__ln" style="--w:74%"></div>
+            <div class="ghost__ln" style="--w:86%"></div>
+            <div class="ghost__ln" style="--w:52%"></div>
+            <div class="ghost__sep"></div>
+            <div class="ghost__ln" style="--w:96%"></div>
+            <div class="ghost__ln" style="--w:88%"></div>
+            <div class="ghost__ln" style="--w:64%"></div>
+            <div class="ghost__stamp" data-anim="stamp" data-in="2.55" data-dur="0.8">Filtered</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · CV BUILDER -->
+    <section class="scene scene--builder" data-scene="builder">
+      <div class="filmwrap m3">
+        <div class="m3__copy">
+          <p class="label" data-anim="up" data-in="0.25">CV builder</p>
+          <h2>
+            <span class="line"><span class="clip" data-anim="clip" data-in="0.45">A CV that reads</span></span>
+            <span class="line"><span class="clip" data-anim="clip" data-in="0.67">like you —</span></span>
+            <span class="line"><span class="clip grad" data-anim="clip" data-in="0.89">and scores.</span></span>
+          </h2>
+          <ul class="checks">
+            <li data-anim="up" data-in="1.7"><span></span>Live ATS score</li>
+            <li data-anim="up" data-in="1.9"><span></span>AI rewrites every bullet</li>
+            <li data-anim="up" data-in="2.1"><span></span>One-click PDF export</li>
+          </ul>
+        </div>
+
+        <div class="m3__app" data-anim="scale" data-in="0.95" data-dur="1">
+          <div class="app">
+            <div class="app__bar">
+              <span class="app__dot"></span>
+              <span class="app__dot"></span>
+              <span class="app__dot"></span>
+              <span class="app__url">careerty.net / cv-builder</span>
+            </div>
+            <div class="app__body">
+              <div class="doc" id="filmDoc" data-theme="pro">
+                <div class="doc__ava"></div>
+                <div class="doc__name"></div>
+                <div class="doc__role"></div>
+                <div class="doc__rule"></div>
+                <div class="doc__section">
+                  <span class="doc__label"></span>
+                  <span class="doc__label doc__label--s"></span>
+                </div>
+                <div class="doc__ln" data-anim="grow" data-in="1.4" style="--w:100%"></div>
+                <div class="doc__ln" data-anim="grow" data-in="1.5" style="--w:92%"></div>
+                <div class="doc__ln" data-anim="grow" data-in="1.6" style="--w:74%"></div>
+                <div class="doc__section">
+                  <span class="doc__label"></span>
+                  <span class="doc__label doc__label--s"></span>
+                </div>
+                <div class="doc__ln" data-anim="grow" data-in="1.8" style="--w:88%"></div>
+                <div class="doc__ln" data-anim="grow" data-in="1.9" style="--w:62%"></div>
+                <div class="doc__chips">
+                  <span>ATS-ready</span><span>PDF</span><span>2 pages</span>
+                </div>
+              </div>
+
+              <aside class="app__side">
+                <div class="score">
+                  <div class="score__ring" id="filmRing" data-anim="ring" data-in="1.55" data-dur="1.6">
+                    <span class="score__val">92</span>
+                  </div>
+                  <p>ATS match</p>
+                </div>
+                <div class="suggest" data-anim="up" data-in="2.35">
+                  <span class="suggest__spark"></span>
+                  <p>Add one measurable result to your last role.</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · TOOLKIT -->
+    <section class="scene scene--toolkit" data-scene="toolkit">
+      <div class="filmwrap m4">
+        <p class="label center" data-anim="up" data-in="0.2">One toolkit</p>
+        <h2 class="m4__title" data-anim="up" data-in="0.34">
+          Four tools, <span class="grad">one profile.</span>
+        </h2>
+
+        <div class="tk">
+          <article class="tk__card" data-anim="up" data-in="0.72" data-dur="0.8">
+            <span class="tk__icon tk__icon--blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 12h6M9.5 15.2h4.4"/></svg>
+            </span>
+            <h3>CV Builder</h3>
+            <p>ATS-ready, 20+ templates</p>
+          </article>
+
+          <article class="tk__card" data-anim="up" data-in="0.96" data-dur="0.8">
+            <span class="tk__icon tk__icon--violet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 10.5-10.5a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/><path d="M14.5 6.5l3 3"/></svg>
+            </span>
+            <h3>Cover Letter</h3>
+            <p>Written for the job post</p>
+          </article>
+
+          <article class="tk__card" data-anim="up" data-in="1.2" data-dur="0.8">
+            <span class="tk__icon tk__icon--pink">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9.4" cy="9.6" r="1.1"/><circle cx="14.6" cy="9.6" r="1.1"/><circle cx="12" cy="14" r="1.1"/><path d="M12 3.5c3.6 4 3.6 13 0 17"/></svg>
+            </span>
+            <h3>Portfolio</h3>
+            <p>Free hosting, custom domain</p>
+          </article>
+
+          <article class="tk__card" data-anim="up" data-in="1.44" data-dur="0.8">
+            <span class="tk__icon tk__icon--green">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.4a3.2 3.2 0 0 1 0 6.2M17 14.8c2.3.5 3.6 2.2 3.6 4.7"/></svg>
+            </span>
+            <h3>Mentorship</h3>
+            <p>1-on-1 with people who hire</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · REACH -->
+    <section class="scene scene--reach" data-scene="reach">
+      <div class="filmwrap m5">
+        <div class="m5__copy">
+          <p class="label" data-anim="up" data-in="0.2">Beyond the CV</p>
+          <h2>
+            <span class="line"><span class="clip" data-anim="clip" data-in="0.42">A portfolio that</span></span>
+            <span class="line"><span class="clip grad" data-anim="clip" data-in="0.64">hosts itself.</span></span>
+          </h2>
+          <p class="m5__sub" data-anim="up" data-in="1.5">
+            Free hosting, custom domains, and a mentor who has already done the job you want.
+          </p>
+        </div>
+
+        <div class="m5__mocks">
+          <div class="site" data-anim="up" data-in="0.9" data-dur="0.9">
+            <div class="site__bar"><span class="site__url">you.careerty.net</span></div>
+            <div class="site__page">
+              <div class="site__hero"></div>
+              <div class="site__grid"><span></span><span></span><span></span><span></span></div>
+              <div class="site__lines"><i></i><i></i></div>
+            </div>
+          </div>
+
+          <div class="call" data-anim="up" data-in="1.5" data-dur="0.9">
+            <span class="call__ava">AP</span>
+            <div class="call__meta"><strong>1:1 mentorship</strong><small>Product · 45 min</small></div>
+            <span class="call__dots"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · PROOF -->
+    <section class="scene scene--proof" data-scene="proof">
+      <div class="filmwrap m6">
+        <p class="label center" data-anim="up" data-in="0.2">Already in use</p>
+        <h2 class="m6__title" data-anim="up" data-in="0.34">
+          Built for the people <span class="grad">doing the hiring.</span>
+        </h2>
+
+        <div class="statsF">
+          <div class="statF" data-anim="up" data-in="0.85">
+            <strong data-anim="count" data-value="20" data-suffix="+" data-in="1.05" data-dur="1.2">0</strong>
+            <span>templates</span>
+          </div>
+          <div class="statF" data-anim="up" data-in="0.98">
+            <strong data-anim="count" data-value="10" data-suffix="K+" data-in="1.15" data-dur="1.2">0</strong>
+            <span>CVs created</span>
+          </div>
+          <div class="statF" data-anim="up" data-in="1.11">
+            <strong data-anim="count" data-value="500" data-suffix="+" data-in="1.25" data-dur="1.3">0</strong>
+            <span>expert mentors</span>
+          </div>
+          <div class="statF" data-anim="up" data-in="1.24">
+            <strong data-anim="count" data-value="50" data-suffix="K+" data-in="1.35" data-dur="1.3">0</strong>
+            <span>professionals</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · CTA -->
+    <section class="scene scene--cta" data-scene="cta">
+      <div class="filmwrap m7">
+        <span class="m7__glow"></span>
+        <h2 class="m7__title" data-anim="scale" data-in="0.4" data-dur="1">Start free</h2>
+        <p class="m7__url" data-anim="up" data-in="0.95">careerty.net</p>
+        <p class="m7__micro" data-anim="up" data-in="1.25">20+ templates · No credit card · Your data stays yours</p>
+        <div class="bm bm--sm" data-anim="up" data-in="1.55">
+          <span class="bm__tile">c</span>
+          <span class="bm__word">careerty</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="hud" aria-hidden="true">
+      <div class="hud__brand" id="hudBrand">
+        <span class="bm__tile">c</span>
+        <span class="bm__word">careerty</span>
+      </div>
+      <div class="hud__bar"><span class="hud__fill" id="hudFill"></span></div>
+    </div>
+  </div>
+
+  <script src="promo.js"></script>
+</body>
+</html>

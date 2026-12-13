@@ -1,0 +1,46 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "lead": 0.7,
+  "tail": 1.5,
+  "scenes": [
+    {
+      "id": "intro",
+      "base": 4.8,
+      "text": "Your career deserves better than a template."
+    },
+    {
+      "id": "problem",
+      "base": 5.8,
+      "text": "Most applications are filtered out before a person ever reads them."
+    },
+    {
+      "id": "builder",
+      "base": 7.4,
+      "text": "Careerty builds an A T S ready C V in minutes, with AI that writes like you."
+    },
+    {
+      "id": "toolkit",
+      "base": 6.6,
+      "text": "Add a cover letter, a portfolio, and a mentor who has done the job you want."
+    },
+    {
+      "id": "reach",
+      "base": 6.4,
+      "text": "One profile. One design language. Every application, faster."
+    },
+    {
+      "id": "proof",
+      "base": 5.6,
+      "text": "Twenty plus templates, and fifty thousand professionals already building with it."
+    },
+    {
+      "id": "cta",
+      "base": 5.4,
+      "text": "Careerty dot net. Start free."
+    }
+  ]
+}

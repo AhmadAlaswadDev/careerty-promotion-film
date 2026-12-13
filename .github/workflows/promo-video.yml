@@ -1,0 +1,80 @@
+name: Render promotion film
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "promo/**"
+      - "tools/promo-video/**"
+      - ".github/workflows/promo-video.yml"
+
+concurrency:
+  group: promo-video
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install ffmpeg, espeak and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng python3-pip
+
+      - name: Put user-installed tools on PATH
+        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install voice engines
+        run: |
+          python3 -m pip install --user --upgrade edge-tts || true
+          python3 -m pip install --user piper-tts || true
+
+      - name: Fetch a Piper voice as fallback
+        run: |
+          mkdir -p "$HOME/piper"
+          base="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium"
+          curl -fsSL -o "$HOME/piper/voice.onnx" "$base.onnx" || true
+          curl -fsSL -o "$HOME/piper/voice.onnx.json" "$base.onnx.json" || true
+
+      - name: Install render dependencies
+        working-directory: tools/promo-video
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Build narration, music bed and timeline
+        run: node tools/promo-video/build-audio.mjs
+        env:
+          PIPER_MODEL: /home/runner/piper/voice.onnx
+
+      - name: Render frames
+        run: node tools/promo-video/capture.mjs
+
+      - name: Encode MP4
+        run: |
+          ffmpeg -hide_banner -loglevel error -y \
+            -framerate 30 -i out/frames/f%05d.jpg \
+            -i out/audio.m4a \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -level 4.1 \
+            -c:a aac -b:a 192k -shortest -movflags +faststart \
+            out/careerty-promotion.mp4
+          ls -lh out/careerty-promotion.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: careerty-promotion
+          path: |
+            out/careerty-promotion.mp4
+            out/careerty-promotion-poster.jpg
+            out/careerty-promotion.srt
+          if-no-files-found: error
+          retention-days: 30

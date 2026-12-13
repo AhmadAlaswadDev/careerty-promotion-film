@@ -1,0 +1,13 @@
+{
+  "name": "careerty-promo-video",
+  "private": true,
+  "type": "module",
+  "description": "Renders the Careerty promotion film to MP4 with narration, in CI.",
+  "scripts": {
+    "audio": "node build-audio.mjs",
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.48.2"
+  }
+}
