@@ -1,0 +1,47 @@
+{
+  "name": "Cover letter · AI",
+  "scenario": "Cover letter generator promotion: paste a job description, get a letter in the applicant's own voice in about thirty seconds.",
+  "preset": "letter-ink",
+  "slots": [
+    {
+      "kind": "cover",
+      "eyebrow": "Cover letter builder",
+      "title": "A letter written for this job.",
+      "body": "Paste the description. Careerty matches it to your CV.",
+      "motion": "fade",
+      "duration": 4.5
+    },
+    {
+      "kind": "statement",
+      "eyebrow": "The trick",
+      "title": "Recruiters can tell a template from a letter.",
+      "body": "So the draft starts from your own history, not a sample.",
+      "motion": "slide-up",
+      "duration": 4
+    },
+    {
+      "kind": "media",
+      "eyebrow": "The builder",
+      "title": "Job post on the left, letter on the right",
+      "body": "Attach a recording of the two-pane builder here.",
+      "motion": "blur",
+      "duration": 4
+    },
+    {
+      "kind": "stat",
+      "eyebrow": "From post to draft",
+      "title": "30s",
+      "body": "then edit what matters",
+      "motion": "zoom",
+      "duration": 3.5
+    },
+    {
+      "kind": "cta",
+      "eyebrow": "Start free",
+      "title": "careerty.net",
+      "body": "Cover letter builder, no credit card",
+      "motion": "wipe",
+      "duration": 4
+    }
+  ]
+}

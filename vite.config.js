@@ -9,8 +9,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        site: root + "index.html",
-        studio: root + "studio/index.html",
+        studio: root + "index.html",
         promo: root + "promo/index.html"
       }
     }

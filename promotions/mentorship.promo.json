@@ -1,0 +1,47 @@
+{
+  "name": "Careerty · mentorship",
+  "scenario": "Mentorship promotion: 1-on-1 sessions with people who hold the job the viewer wants, with a testimonial as the peak.",
+  "preset": "mentor-warm",
+  "slots": [
+    {
+      "kind": "cover",
+      "eyebrow": "Digital mentorship",
+      "title": "A mentor who has done the job you want.",
+      "body": "Video calls, screen sharing and a structured programme.",
+      "motion": "fade",
+      "duration": 4.5
+    },
+    {
+      "kind": "quote",
+      "eyebrow": "In their words",
+      "title": "“The mentorship platform connected me with someone who helped me move from engineering into product.”",
+      "body": "Aisha Patel · Product Manager",
+      "motion": "zoom",
+      "duration": 4.5
+    },
+    {
+      "kind": "feature",
+      "eyebrow": "1:1 sessions",
+      "title": "Forty-five minutes that move things",
+      "body": "Portfolio review, interview prep and follow-up notes.",
+      "motion": "slide-left",
+      "duration": 4
+    },
+    {
+      "kind": "stat",
+      "eyebrow": "Mentors",
+      "title": "500+",
+      "body": "across product, design and engineering",
+      "motion": "zoom",
+      "duration": 3.5
+    },
+    {
+      "kind": "cta",
+      "eyebrow": "Book a session · $49",
+      "title": "careerty.net",
+      "body": "Mentorship, by the session",
+      "motion": "wipe",
+      "duration": 4
+    }
+  ]
+}

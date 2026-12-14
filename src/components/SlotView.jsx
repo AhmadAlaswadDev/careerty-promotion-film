@@ -28,12 +28,22 @@ export default function SlotView({ slot, mode }) {
       ) : null}
 
       <div className="slot__inner">
-        {slot.eyebrow ? <p className="slot__eyebrow">{slot.eyebrow}</p> : null}
-        {slot.title ? <p className="slot__title">{slot.title}</p> : null}
-        {slot.body ? <p className="slot__body">{slot.body}</p> : null}
-        {slot.kind === "cta" ? (
-          <span className="slot__pill">Start free</span>
+        {slot.eyebrow ? (
+          <p className="slot__eyebrow" data-kid="">
+            {slot.eyebrow}
+          </p>
         ) : null}
+        {slot.title ? (
+          <p className="slot__title" data-kid="">
+            {slot.title}
+          </p>
+        ) : null}
+        {slot.body ? (
+          <p className="slot__body" data-kid="">
+            {slot.body}
+          </p>
+        ) : null}
+        {slot.kind === "cta" ? <span className="slot__pill">Start free</span> : null}
       </div>
     </div>
   );

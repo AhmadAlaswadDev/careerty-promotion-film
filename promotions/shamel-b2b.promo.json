@@ -1,0 +1,47 @@
+{
+  "name": "Shamel · B2B",
+  "scenario": "Style study for a second brand: enterprise B2B copy in a dark, confident system. Replace the copy with the real product story.",
+  "preset": "shamel-b2b-dark",
+  "slots": [
+    {
+      "kind": "cover",
+      "eyebrow": "Shamel for business",
+      "title": "B2B, without the busywork.",
+      "body": "A dark, enterprise-ready promotion in the studio.",
+      "motion": "fade",
+      "duration": 4.5
+    },
+    {
+      "kind": "feature",
+      "eyebrow": "Operations",
+      "title": "One place for the work",
+      "body": "Replace this line with the real product promise.",
+      "motion": "slide-up",
+      "duration": 4
+    },
+    {
+      "kind": "statement",
+      "eyebrow": "For teams",
+      "title": "Written for the people who run it.",
+      "body": "Procurement, logistics, approvals — however the story is told.",
+      "motion": "slide-left",
+      "duration": 4
+    },
+    {
+      "kind": "stat",
+      "eyebrow": "Coverage",
+      "title": "24/7",
+      "body": "a placeholder figure until the real one is supplied",
+      "motion": "zoom",
+      "duration": 3.5
+    },
+    {
+      "kind": "cta",
+      "eyebrow": "Talk to sales",
+      "title": "shamel.com",
+      "body": "Enterprise demo, by appointment",
+      "motion": "wipe",
+      "duration": 4
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Check promotion scenarios
+
+on:
+  push:
+    paths:
+      - "promotions/**"
+      - "tools/check-promotions.mjs"
+      - ".github/workflows/promotions.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: promotions-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate promotions/*.promo.json
+        run: node tools/check-promotions.mjs

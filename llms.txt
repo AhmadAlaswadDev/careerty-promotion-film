@@ -1,0 +1,36 @@
+# Careerty Studio
+
+A Vite + React workspace for building Careerty media promotions from scenarios.
+A promotion is a JSON file in `promotions/`: an ordered list of scenes, each with
+a duration and a transition, optionally with an image or a clip attached.
+
+## Start here
+
+- `AGENTS.md` — how to create or edit a promotion, the scenario schema and the
+  quality checklist.
+- `skills/careerty-promotion/SKILL.md` — the same task packaged as a skill.
+- `promotions/schema.json` — the schema as JSON Schema.
+- `docs/INSPIRATION.md` — the open-source work this project borrows from.
+
+## Commands
+
+- `npm install` — dependencies
+- `npm run dev` — local preview at http://localhost:5173/ (list at `/`, promotion
+  at `#/p/<id>`, film at `/promo/`)
+- `npm run check` — validate every `promotions/*.promo.json`
+- `npm run build` — production build in `dist/`
+
+## Surfaces
+
+- `/` — the list of promotions (the entry point)
+- `#/p/<id>` — the montage board: scenes, connectors, style presets, inspector
+- `/promo/` — the older 16:9 promo film, rendered to MP4 by GitHub Actions
+
+## Media
+
+Images and clips go in `public/media/` and are referenced as `/media/<file>`.
+
+## The promo film
+
+`tools/promo-video/` builds the narration, timeline and MP4 for `promo/`;
+see its README. It runs in `.github/workflows/promo-video.yml`.

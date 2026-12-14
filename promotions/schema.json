@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careerty.net/promotions/schema.json",
+  "title": "Careerty promotion scenario",
+  "description": "One media promotion: an ordered list of scenes, each with a duration and the motion it arrives with.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "preset", "slots"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "The promotion's name in the studio list."
+    },
+    "scenario": {
+      "type": "string",
+      "maxLength": 400,
+      "description": "The brief this promotion was written from, kept for the next agent."
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "careerty-dark",
+        "careerty-light",
+        "shamel-b2b-dark",
+        "mentor-warm",
+        "letter-ink"
+      ]
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 12,
+      "items": { "$ref": "#/$defs/slot" }
+    }
+  },
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "motion", "duration"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "statement",
+            "feature",
+            "quote",
+            "stat",
+            "media",
+            "cta"
+          ]
+        },
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Small label above the title; uppercase in the design."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 90,
+          "description": "The scene's line. Required for every kind except media."
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "One supporting thought, attribution or unit."
+        },
+        "media": {
+          "type": "string",
+          "pattern": "^(https?:|/|data:)",
+          "description": "For media scenes: /media/<file>, an https URL or a data URL."
+        },
+        "motion": {
+          "type": "string",
+          "enum": ["fade", "slide-up", "slide-left", "zoom", "blur", "wipe"]
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 1.5,
+          "maximum": 12,
+          "description": "Seconds the scene holds on screen."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "not": { "const": "media" } } } },
+          "then": { "required": ["title"] }
+        }
+      ]
+    }
+  }
+}
