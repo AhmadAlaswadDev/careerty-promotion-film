@@ -43,7 +43,7 @@ frame by frame instead of screen-recorded.
 | Project | What it is | What we take |
 | --- | --- | --- |
 | [React Flow](https://reactflow.dev/) | node-and-edge canvases in React | the vocabulary of *slots* and *connectors*; a future free-form board could grow from it |
-| [Rete.js](https:// retejs.com) | visual programming graphs | the idea of a typed connection between two nodes, as our connector carries a motion |
+| [Rete.js](https://retejs.org/) | visual programming graphs | the idea of a typed connection between two nodes, as our connector carries a motion |
 
 The board today is a vertical strip rather than a free graph on purpose: a
 promotion is linear, and a strip reads on a phone without panning or zooming. A
